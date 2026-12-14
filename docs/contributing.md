@@ -7,19 +7,19 @@ Thank you for your interest in contributing to Design2Web!
 ```bash
 git clone https://github.com/Automate-Capture/design2web.git
 cd design2web
-pip install -e ".[dev]"
+pip install -r requirements.txt
 ```
 
 ## Running Tests
 
 ```bash
-pytest tests/
+pytest
 ```
 
 ## Code Style
 
 - Follow PEP 8 conventions
-- Add type hints to all function signatures
+- Add type hints to function signatures
 - Write docstrings (Google style) for public functions
 - Include unit tests for new functionality
 
@@ -28,7 +28,7 @@ pytest tests/
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/your-feature`)
 3. Make your changes with tests
-4. Run the test suite: `pytest tests/`
+4. Run the test suite: `pytest`
 5. Commit with a descriptive message
 6. Push and open a Pull Request
 

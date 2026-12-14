@@ -1,66 +1,28 @@
 # Design2Web
 
-## 🎨 Turn Pixels into Code
+Design2Web turns a PNG or JPG mockup of a web page into one HTML file with embedded CSS, by checking the image for a header, a sidebar and a footer and copying their colours.
 
-Design2Web is a powerful Python tool that bridges the gap between design and development. Stop manually recreating static mockups! Design2Web automatically analyzes your PNG or JPG design files and generates a minimal, runnable HTML and CSS web page from them.
+It is an experimental implementation, run from a source checkout. It uses fixed brightness rules and no trained model. The repository has `pytest` tests; it records no accuracy measurement and no comparison against real design mockups.
 
----
+![One 800 by 600 mockup goes through five stages to one index.html](assets/figures/pipeline-light.svg#only-light)
+![One 800 by 600 mockup goes through five stages to one index.html](assets/figures/pipeline-dark.svg#only-dark)
 
-## ✨ Features
+*One 800 by 600 test mockup (navy header, dark sidebar, light content, grey footer) goes through five stages: load the image, find the bands by brightness, pick a dominant colour per region, and write one `index.html`.*
 
-We transform static visuals into functional web structures with intelligent analysis:
+## What it does
 
-:::tip
-**Intelligent Conversion**
-Our core engine uses basic image processing to detect major UI regions—like headers, sidebars, and footers—allowing us to structure the output HTML semantically.
-:::
+- **Input.** One PNG or JPG file, 200 to 2000 pixels on each side.
+- **Layout detection.** It looks at three fixed bands of the image (the top 15%, the left 25% and the bottom 15%). A band counts as a header, sidebar or footer when its average brightness differs from the whole image's by more than 15% of that average. The rest is the content area.
+- **Colours.** For each detected region it reads three dominant colours with k-means. The first is the region's background; the text colour is white or black, chosen from the background's luminance.
+- **Output.** One `output/index.html` with empty `div` elements (`header`, `sidebar`, `content`, `footer`) and Flexbox CSS in a `<style>` tag.
 
-:::grid
-:::card
-**🖼️ Image Ingestion**
-Supports standard image formats (PNG, JPG) as the sole input for the conversion process.
-:::
-:::card
-**🌈 Color Extraction**
-Automatically samples and extracts dominant color palettes from detected regions, ensuring visual fidelity in the generated CSS.
-:::
-:::card
-**🚀 Minimal Output**
-Generates clean, runnable HTML and CSS files, perfect for rapid prototyping and proof-of-concept builds.
-:::
-:::card
-**🧩 Layout Detection**
-Uses basic edge and color analysis to segment the image into logical UI components (Header, Content, Footer, etc.).
-:::
-:::
----
+## What it does not do
 
-## 🚀 Quick Start
+It does not read text, images, buttons or any element inside a region, and it writes no JavaScript. The band sizes in the output are the fixed fractions, not measured edges. A sidebar whose brightness is close to the image average (light grey on a light page, for example) is not detected.
 
-Ready to see your design come to life? Installation is straightforward.
+## Next
 
-Use pip to install the necessary dependencies:
-
-```bash
-pip install design2web
-```
-
-To convert your first mockup, run the main entry point:
-
-```bash
-python main.py path/to/your/mockup.png
-```
-
-This command will output the path to your newly generated HTML file!
-
----
-
-## 🗺️ Getting Started
-
-Dive deeper into how Design2Web works, explore advanced configuration options, and see detailed examples of the layout detection algorithms.
-
-[➡️ Read the Full Documentation](docs/getting_started.md)
-
----
-
-*Design2Web: From Mockup to Markup.*
+- [Installation](getting-started/installation.md): clone and install the three dependencies.
+- [Quick Start](getting-started/quick-start.md): convert a test mockup.
+- [Architecture](architecture.md) and [API Reference](reference.md).
+- [Research](research.md): background and limits of the approach.

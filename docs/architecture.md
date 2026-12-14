@@ -1,71 +1,32 @@
-# Architecture: Design2Web
+# Architecture
 
-## System Overview
-
-Design2Web is a Python-based utility designed to automate the initial conversion of a static, high-fidelity design mockup (PNG or JPG) into a functional, minimal HTML and CSS web page. The core objective is to bridge the gap between visual design assets and front-end code structure. The system analyzes the input image to infer structural elements (like headers, sidebars, and main content areas) and extract the dominant color palette, which is then used to generate semantic HTML and corresponding inline or embedded CSS.
-
-## Module Relationships
-
-The following diagram illustrates the dependencies and flow between the primary components of the Design2Web system.
+Design2Web is a short pipeline of plain functions. `main.convert_design(image_path)` calls them in order and returns the path of the written file.
 
 ```mermaid
-graph TD
-    A[main.py] --> B(image_loader.py);
-    A --> C(layout_detector.py);
-    A --> D(color_extractor.py);
-    C --> E(types.py);
-    D --> E;
-    B --> E;
-    C --> F(html_generator.py);
-    D --> F;
-    F --> G(output_writer.py);
-    A --> G;
-
-    subgraph Core Logic
-        C
-        D
-        F
-    end
-
-    subgraph Utilities & I/O
-        B
-        G
-    end
-
-    subgraph Data Structures
-        E
-    end
-
-    subgraph Testing
-        H[tests/conftest.py]
-        I[tests/fixtures/__init__.py]
-        J[tests/__init__.py]
-    end
-
-    H --> J
-    I --> J
+graph LR
+    A[main.convert_design] --> B[image_loader.load_image]
+    B --> C[layout_detector.detect_layout_regions]
+    C --> D[color_extractor.extract_colors]
+    D --> E[html_generator.generate_html_structure and generate_css]
+    E --> F[output_writer.write_output]
 ```
 
-## Module Descriptions
+Every stage after loading wraps its failures in a subclass of `DesignToHTMLError` (defined in `types.py`), naming the stage.
 
-| Module | Role | Dependencies |
-| :--- | :--- | :--- |
-| **`main.py`** | **Entry Point & Orchestrator.** Contains the primary `convert_design(image_path)` function. It manages the overall workflow: loading the image, passing it sequentially through the detection and extraction modules, and finally triggering the HTML generation and writing process. | `image_loader`, `layout_detector`, `color_extractor`, `html_generator`, `output_writer` |
-| **`image_loader.py`** | **Input Handler.** Responsible for safely reading and decoding the input image file (PNG/JPG) into a usable image object (e.g., NumPy array or PIL Image object) for subsequent processing. | `types` |
-| **`layout_detector.py`** | **Structural Analysis.** Implements algorithms (e.g., basic edge detection, region segmentation based on contrast/color variance) to identify and delineate major UI components within the image (Header, Sidebar, Content, Footer). | `types` |
-| **`color_extractor.py`** | **Palette Sampling.** Takes image regions or the whole image and applies clustering or sampling techniques to determine the set of dominant, representative colors for the design. | `types` |
-| **`html_generator.py`** | **Code Synthesis.** Takes the structural data (from `layout_detector`) and the color palette (from `color_extractor`) to construct the raw HTML string, including necessary semantic tags and inline/embedded CSS rules. | `types` |
-| **`output_writer.py`** | **Persistence Layer.** Handles the final step of writing the generated HTML content string into a specified file path, ensuring the output is correctly formatted and saved. | None |
-| **`types.py`** | **Data Contracts.** Defines all core data structures (e.g., `LayoutMap`, `ColorPalette`, `ImageObject`) used across the system to ensure type safety and clear data exchange between modules. | None |
-| **`tests/`** | **Testing Suite.** Contains unit and integration tests to validate the functionality of each module independently and collectively. | N/A |
+## Modules
 
-## Data Flow Explanation
+| Module | Role |
+| :--- | :--- |
+| `main.py` | `convert_design(image_path)`: runs the stages in order, inserts the CSS into a `<style>` tag in the HTML head, returns the absolute path of `./output/index.html`. |
+| `image_loader.py` | `load_image(path)`: reads a PNG or JPG, checks each side is 200 to 2000 px, returns an `(H, W, 3)` `uint8` RGB array. |
+| `layout_detector.py` | `detect_layout_regions(image)`: grayscale, then a brightness test on the top 15%, left 25% and bottom 15% bands (the middle 80% of each band is sampled; the band is kept when its mean differs from the image mean by more than 15% of that mean). Returns `header`, `sidebar`, `content`, `footer`, each `None` or `{x, y, width, height}`. |
+| `color_extractor.py` | `extract_colors(image, regions)`: k-means with three clusters per detected region (`random_state=42`), with a random-sampling fallback. Returns region name to three RGB tuples. |
+| `html_generator.py` | `generate_html_structure(regions)` writes empty `div` elements; `generate_css(regions, colors, image_width, image_height)` writes Flexbox CSS. Header and footer height are 15% of the viewport height and sidebar width is 25% of the viewport width, whatever the measured size. |
+| `output_writer.py` | `write_output(html_content, output_dir="./output")`: checks the HTML parses, writes `index.html`, returns its absolute path. |
+| `types.py` | `DesignToHTMLError` and one subclass per stage (`ImageLoadError`, `LayoutDetectionError`, `ColorExtractionError`, `HTMLGenerationError`, `OutputWriteError`). |
 
-The conversion process follows a strict, sequential pipeline orchestrated by `main.py`:
+There are no `LayoutMap`, `ColorPalette` or `ImageObject` types: regions and colours are plain dictionaries and the image is a NumPy array.
 
-1. **Initialization (`main.py` $\rightarrow$ `image_loader.py`):** The process begins when `main.py` calls `image_loader.load_image(path)`. This module reads the raw image file and returns a standardized `ImageObject` (defined in `types.py`).
-2. **Analysis Phase (Parallel/Sequential):**
-    * **Layout Detection:** The `ImageObject` is passed to `layout_detector.detect_layout_regions()`. This module analyzes the image structure and returns a `LayoutMap` detailing the coordinates and type of each UI region.
-    * **Color Extraction:** Simultaneously or subsequently, the `ImageObject` is passed to `color_extractor.extract_colors()`. This module samples the image and returns a `ColorPalette` object.
-3. **Synthesis Phase (`main.py` $\rightarrow$ `html_generator.py`):** The orchestrator gathers the results—the `LayoutMap` and the `ColorPalette`—and passes both to `html_generator.generate_html()`. This module uses this metadata to construct the final, structured HTML string, embedding CSS rules derived from the palette and applying structural classes based on the layout map.
-4. **Finalization (`main.py` $\rightarrow$ `output_writer.py`):** The resulting HTML string is passed to `output_writer.write_file(html_content, output_path)`. This module handles the file I/O, completing the conversion and returning the path to the newly created HTML file.
+## Where the stages are used by other repositories
+
+The region dictionary is the format used by [design-genai](https://github.com/Automate-Capture/design-genai), [design-loop-ai](https://github.com/Automate-Capture/design-loop-ai) and [webgenai](https://github.com/Automate-Capture/webgenai); see the repository README for how each uses it.

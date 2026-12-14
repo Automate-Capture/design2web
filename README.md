@@ -126,7 +126,7 @@ docs/assets/figures/ the figure above, and src/figures.py that rebuilds it
 
 ### The paper in this repository
 
-`paper/Design2Web-Young2026.pdf` (source `paper/main.tex`) is the organisation's write-up of this project. It describes a tool that reads a JSON design specification and writes HTML, CSS and JavaScript. The code in this repository does not do that: it reads an image and writes HTML and CSS, as the project's own [research page](docs/research.md) describes. Treat the code, not the abstract, as what is implemented. This is one of the organisation's experimental implementations; published code alone does not establish independent reproduction or production readiness.
+`paper/Design2Web-Young2026.pdf` (source `paper/main.tex`) is the organisation's write-up of this project. Its first version described a tool that reads a JSON design specification and writes HTML, CSS and JavaScript, which this code does not do; the paper now describes the image-to-HTML code and begins with a dated correction note. It reports no accuracy measurement because the repository has none. This is one of the organisation's experimental implementations; published code alone does not establish independent reproduction or production readiness.
 
 ## Licence
 
