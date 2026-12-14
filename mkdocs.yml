@@ -6,6 +6,9 @@ repo_url: https://github.com/Automate-Capture/design2web
 repo_name: Automate-Capture/design2web
 edit_uri: edit/master/docs/
 
+exclude_docs: |
+  assets/figures/src/
+
 theme:
   name: material
   palette:
