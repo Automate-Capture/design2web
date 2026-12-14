@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Converts JSON design specs into runnable HTML/CSS/JS web apps.">
+        <meta name="description" content="Converts a PNG or JPG mockup into one HTML file with embedded CSS using fixed brightness rules.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#architecture-design2web" class="md-skip">
+        <a href="#architecture" class="md-skip">
           Skip to content
         </a>
       
@@ -596,10 +596,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#system-overview" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System Overview
+        Modules
       
     </span>
   </a>
@@ -607,32 +607,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#module-diagram" class="md-nav__link">
+  <a href="#where-the-stages-are-used-by-other-repositories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Diagram
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module Descriptions
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#data-flow-explanation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Data Flow Explanation
+        Where the stages are used by other repositories
       
     </span>
   </a>
@@ -755,10 +733,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#system-overview" class="md-nav__link">
+  <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
-        System Overview
+        Modules
       
     </span>
   </a>
@@ -766,32 +744,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#module-diagram" class="md-nav__link">
+  <a href="#where-the-stages-are-used-by-other-repositories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Module Diagram
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#module-descriptions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Module Descriptions
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#data-flow-explanation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Data Flow Explanation
+        Where the stages are used by other repositories
       
     </span>
   </a>
@@ -818,129 +774,57 @@
   
 
 
-<h1 id="architecture-design2web">Architecture: Design2Web<a class="headerlink" href="#architecture-design2web" title="Permanent link">&para;</a></h1>
-<p>Design2Web is a command-line interface (CLI) tool designed to automate the conversion of structured design specifications (provided in JSON format) into fully functional, static web applications (HTML, CSS, and basic JavaScript). Its primary goal is to bridge the gap between design intent and front-end code generation, allowing designers and developers to rapidly prototype and generate boilerplate web structures.</p>
-<h2 id="system-overview">System Overview<a class="headerlink" href="#system-overview" title="Permanent link">&para;</a></h2>
-<p>The system operates as a pipeline, taking a single JSON input file and orchestrating several specialized modules to produce a complete set of static assets. The core logic flows from parsing the abstract design specification, through layout and styling analysis, culminating in the generation of structured HTML and corresponding CSS. Testing is handled via a dedicated <code>tests/</code> directory, ensuring the integrity of the conversion process.</p>
-<h2 id="module-diagram">Module Diagram<a class="headerlink" href="#module-diagram" title="Permanent link">&para;</a></h2>
-<p>The following Mermaid diagram illustrates the dependencies and flow between the primary components of Design2Web.</p>
-<pre class="mermaid"><code>graph TD
-    A[main.py] --&gt; B(parse_design_spec);
-    B --&gt; C{types.py};
-    B --&gt; D[layout_detector.py];
-    B --&gt; E[color_extractor.py];
-    B --&gt; F[image_loader.py];
-    D --&gt; G[html_generator.py];
-    E --&gt; H[generate_css];
-    F --&gt; G;
-    G --&gt; I[output_writer.py];
-    H --&gt; I;
-    I --&gt; J[index.html];
-    I --&gt; K[style.css];
-
-    subgraph Core Logic
-        B
-        D
-        E
-        F
-        G
-        H
-    end
-
-    subgraph Infrastructure
-        A
-        I
-    end
-
-    subgraph Data Structures
-        C
-    end
-
-    subgraph Testing
-        T1[tests/__init__.py]
-        T2[tests/conftest.py]
-        T3[tests/fixtures/__init__.py]
-    end</code></pre>
-<h2 id="module-descriptions">Module Descriptions<a class="headerlink" href="#module-descriptions" title="Permanent link">&para;</a></h2>
+<h1 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h1>
+<p>Design2Web is a short pipeline of plain functions. <code>main.convert_design(image_path)</code> calls them in order and returns the path of the written file.</p>
+<pre class="mermaid"><code>graph LR
+    A[main.convert_design] --&gt; B[image_loader.load_image]
+    B --&gt; C[layout_detector.detect_layout_regions]
+    C --&gt; D[color_extractor.extract_colors]
+    D --&gt; E[html_generator.generate_html_structure and generate_css]
+    E --&gt; F[output_writer.write_output]</code></pre>
+<p>Every stage after loading wraps its failures in a subclass of <code>DesignToHTMLError</code> (defined in <code>types.py</code>), naming the stage.</p>
+<h2 id="modules">Modules<a class="headerlink" href="#modules" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Module</th>
 <th style="text-align: left;">Role</th>
-<th style="text-align: left;">Key Responsibilities</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong><code>main.py</code></strong></td>
-<td style="text-align: left;"><strong>Entry Point &amp; Orchestrator</strong></td>
-<td style="text-align: left;">Initializes the CLI, reads command-line arguments, and manages the high-level execution flow by calling the parsing, detection, and generation modules in sequence.</td>
+<td style="text-align: left;"><code>main.py</code></td>
+<td style="text-align: left;"><code>convert_design(image_path)</code>: runs the stages in order, inserts the CSS into a <code>&lt;style&gt;</code> tag in the HTML head, returns the absolute path of <code>./output/index.html</code>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>types.py</code></strong></td>
-<td style="text-align: left;"><strong>Data Contract Definition</strong></td>
-<td style="text-align: left;">Defines the core data structures (Pydantic models or dataclasses) used throughout the application to ensure type safety when handling the design specification and intermediate data.</td>
+<td style="text-align: left;"><code>image_loader.py</code></td>
+<td style="text-align: left;"><code>load_image(path)</code>: reads a PNG or JPG, checks each side is 200 to 2000 px, returns an <code>(H, W, 3)</code> <code>uint8</code> RGB array.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>parse_design_spec(json_file)</code></strong></td>
-<td style="text-align: left;"><strong>Input Handler</strong></td>
-<td style="text-align: left;">Reads the raw JSON file, validates its structure against the defined types, and transforms the raw data into a standardized, usable internal specification object.</td>
+<td style="text-align: left;"><code>layout_detector.py</code></td>
+<td style="text-align: left;"><code>detect_layout_regions(image)</code>: grayscale, then a brightness test on the top 15%, left 25% and bottom 15% bands (the middle 80% of each band is sampled; the band is kept when its mean differs from the image mean by more than 15% of that mean). Returns <code>header</code>, <code>sidebar</code>, <code>content</code>, <code>footer</code>, each <code>None</code> or <code>{x, y, width, height}</code>.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>color_extractor.py</code></strong></td>
-<td style="text-align: left;"><strong>Styling Analysis</strong></td>
-<td style="text-align: left;">Scans the parsed specification to extract all defined color palettes, hex codes, and semantic color variables, preparing them for CSS generation.</td>
+<td style="text-align: left;"><code>color_extractor.py</code></td>
+<td style="text-align: left;"><code>extract_colors(image, regions)</code>: k-means with three clusters per detected region (<code>random_state=42</code>), with a random-sampling fallback. Returns region name to three RGB tuples.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>layout_detector.py</code></strong></td>
-<td style="text-align: left;"><strong>Structural Analysis</strong></td>
-<td style="text-align: left;">Interprets the layout definitions (e.g., grid, flex properties) from the spec to determine the necessary CSS classes and structural hierarchy required for the HTML.</td>
+<td style="text-align: left;"><code>html_generator.py</code></td>
+<td style="text-align: left;"><code>generate_html_structure(regions)</code> writes empty <code>div</code> elements; <code>generate_css(regions, colors, image_width, image_height)</code> writes Flexbox CSS. Header and footer height are 15% of the viewport height and sidebar width is 25% of the viewport width, whatever the measured size.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>image_loader.py</code></strong></td>
-<td style="text-align: left;"><strong>Asset Management</strong></td>
-<td style="text-align: left;">Handles paths and references to external assets (images, fonts) specified in the design, ensuring they are correctly referenced in the final HTML.</td>
+<td style="text-align: left;"><code>output_writer.py</code></td>
+<td style="text-align: left;"><code>write_output(html_content, output_dir="./output")</code>: checks the HTML parses, writes <code>index.html</code>, returns its absolute path.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>html_generator.py</code></strong></td>
-<td style="text-align: left;"><strong>Structure Generation</strong></td>
-<td style="text-align: left;">Takes the processed specification and layout data to construct the semantic HTML markup (<code>index.html</code>), including placeholders for components (buttons, cards, etc.).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>generate_css(spec)</code></strong></td>
-<td style="text-align: left;"><strong>Style Generation</strong></td>
-<td style="text-align: left;">Uses the extracted colors and layout rules to generate the complete, production-ready CSS file (<code>style.css</code>), heavily leveraging Flexbox and CSS variables.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>output_writer.py</code></strong></td>
-<td style="text-align: left;"><strong>Persistence Layer</strong></td>
-<td style="text-align: left;">Responsible for taking the generated HTML and CSS strings and writing them to the specified output directory, creating the final runnable web package.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong><code>tests/</code></strong></td>
-<td style="text-align: left;"><strong>Testing Suite</strong></td>
-<td style="text-align: left;">Contains unit and integration tests. <code>conftest.py</code> manages fixtures, and the module ensures that the conversion logic is robust against various valid and invalid inputs.</td>
+<td style="text-align: left;"><code>types.py</code></td>
+<td style="text-align: left;"><code>DesignToHTMLError</code> and one subclass per stage (<code>ImageLoadError</code>, <code>LayoutDetectionError</code>, <code>ColorExtractionError</code>, <code>HTMLGenerationError</code>, <code>OutputWriteError</code>).</td>
 </tr>
 </tbody>
 </table>
-<h2 id="data-flow-explanation">Data Flow Explanation<a class="headerlink" href="#data-flow-explanation" title="Permanent link">&para;</a></h2>
-<p>The process follows a strict, unidirectional data flow:</p>
-<ol>
-<li><strong>Initialization (<code>main.py</code>):</strong> The process begins in <code>main.py</code>, which accepts the path to the design JSON file.</li>
-<li><strong>Parsing &amp; Validation:</strong> <code>main.py</code> calls <code>parse_design_spec()</code>. This function reads the JSON and validates it against the schema defined in <code>types.py</code>, producing a standardized <strong>Design Specification Object</strong>.</li>
-<li><strong>Analysis Phase:</strong> The Design Specification Object is then passed to specialized analysis modules:<ul>
-<li><code>color_extractor.py</code> extracts styling data.</li>
-<li><code>layout_detector.py</code> interprets structural rules.</li>
-<li><code>image_loader.py</code> resolves asset paths.</li>
-</ul>
-</li>
-<li><strong>Generation Phase:</strong> The enriched specification is fed into the generation modules:<ul>
-<li><code>html_generator.py</code> uses the structural data to build the raw HTML string.</li>
-<li><code>generate_css()</code> uses the styling data to build the raw CSS string.</li>
-</ul>
-</li>
-<li><strong>Output:</strong> Finally, <code>output_writer.py</code> receives the generated HTML and CSS strings and writes them to the filesystem, completing the conversion pipeline.</li>
-</ol>
+<p>There are no <code>LayoutMap</code>, <code>ColorPalette</code> or <code>ImageObject</code> types: regions and colours are plain dictionaries and the image is a NumPy array.</p>
+<h2 id="where-the-stages-are-used-by-other-repositories">Where the stages are used by other repositories<a class="headerlink" href="#where-the-stages-are-used-by-other-repositories" title="Permanent link">&para;</a></h2>
+<p>The region dictionary is the format used by <a href="https://github.com/Automate-Capture/design-genai">design-genai</a>, <a href="https://github.com/Automate-Capture/design-loop-ai">design-loop-ai</a> and <a href="https://github.com/Automate-Capture/webgenai">webgenai</a>; see the repository README for how each uses it.</p>
 
 
 

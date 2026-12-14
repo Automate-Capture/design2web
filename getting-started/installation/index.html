@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Converts JSON design specs into runnable HTML/CSS/JS web apps.">
+        <meta name="description" content="Converts a PNG or JPG mockup into one HTML file with embedded CSS using fixed brightness rules.">
       
       
         <meta name="author" content="Andrew Young">
@@ -538,10 +538,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#from-pypi" class="md-nav__link">
+  <a href="#import-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From PyPI
+        Import path
       
     </span>
   </a>
@@ -549,21 +549,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#from-source" class="md-nav__link">
+  <a href="#running-the-tests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From Source
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Requirements
+        Running the tests
       
     </span>
   </a>
@@ -749,10 +738,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#from-pypi" class="md-nav__link">
+  <a href="#import-path" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From PyPI
+        Import path
       
     </span>
   </a>
@@ -760,21 +749,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#from-source" class="md-nav__link">
+  <a href="#running-the-tests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From Source
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Requirements
+        Running the tests
       
     </span>
   </a>
@@ -802,19 +780,21 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
-<h2 id="from-pypi">From PyPI<a class="headerlink" href="#from-pypi" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>design2web
+<p>The repository is not on PyPI and has no installable package: its modules sit at the top level of the checkout. Clone it and install the dependencies (NumPy, Pillow, scikit-learn, plus <code>pytest</code>):</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Automate-Capture/design2web.git
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>design2web/requirements.txt
 </code></pre></div>
-<h2 id="from-source">From Source<a class="headerlink" href="#from-source" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Automate-Capture/design2web.git
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>design2web
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
+<p>Python 3.10 or later.</p>
+<p><code>pip install design2web</code> and <code>pip install -e .</code> do not work: there is no published package, and the build configuration in <code>pyproject.toml</code> does not name a package directory, so an editable install fails.</p>
+<h2 id="import-path">Import path<a class="headerlink" href="#import-path" title="Permanent link">&para;</a></h2>
+<p>The repository's <code>types.py</code> has the same name as the standard library's <code>types</code> module. Python breaks if the checkout is the first place it looks for imports (the current directory, or <code>sys.path.insert(0, ...)</code>). Add the checkout to the <strong>end</strong> of <code>sys.path</code> and run your script from a different directory:</p>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"/path/to/design2web"</span><span class="p">)</span>
 </code></pre></div>
-<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Python &gt;= 3.10</li>
-<li>Dependencies: PIL, builtins, html, importlib, numpy, project_types, sklearn</li>
-</ul>
+<h2 id="running-the-tests">Running the tests<a class="headerlink" href="#running-the-tests" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>design2web
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>pytest
+</code></pre></div>
 
 
 

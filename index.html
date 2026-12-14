@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Converts JSON design specs into runnable HTML/CSS/JS web apps.">
+        <meta name="description" content="Converts a PNG or JPG mockup into one HTML file with embedded CSS using fixed brightness rules.">
       
       
         <meta name="author" content="Andrew Young">
@@ -401,6 +401,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="." class="md-nav__link md-nav__link--active">
         
   
@@ -417,6 +435,58 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -665,6 +735,47 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -684,66 +795,27 @@
 
 
 <h1 id="design2web">Design2Web<a class="headerlink" href="#design2web" title="Permanent link">&para;</a></h1>
-<p><img alt="Logo Placeholder" src="assets/logo.svg" /></p>
-<h1 id="design2web-from-json-specs-to-live-web-apps">🚀 Design2Web: From JSON Specs to Live Web Apps<a class="headerlink" href="#design2web-from-json-specs-to-live-web-apps" title="Permanent link">&para;</a></h1>
-<p>Design2Web is a powerful Python CLI tool that bridges the gap between design specification and functional web code. Stop manually translating design mockups into HTML/CSS. Simply provide a structured JSON file describing your layout, components, and styling, and watch Design2Web generate a complete, runnable, and semantic HTML, CSS, and vanilla JavaScript web application.</p>
-<hr />
-<h2 id="key-features">✨ Key Features<a class="headerlink" href="#key-features" title="Permanent link">&para;</a></h2>
-<p>Design2Web transforms abstract design concepts into tangible, production-ready code with ease.</p>
-<p>::: grid
-::: col-span-1
-::: card</p>
-<h3 id="component-abstraction">🎨 Component Abstraction<a class="headerlink" href="#component-abstraction" title="Permanent link">&para;</a></h3>
-<p>Define complex UI elements like Buttons, Cards, Forms, and Navbars using simple JSON structures.
-:::
-::: col-span-1
-::: card</p>
-<h3 id="style-layout-control">📐 Style &amp; Layout Control<a class="headerlink" href="#style-layout-control" title="Permanent link">&para;</a></h3>
-<p>Specify colors, spacing, and typography directly in your JSON. We translate these into clean, modern CSS using Flexbox for robust layout.
-:::
-::: col-span-1
-::: card</p>
-<h3 id="python-cli-driven">🐍 Python CLI Driven<a class="headerlink" href="#python-cli-driven" title="Permanent link">&para;</a></h3>
-<p>Built as a straightforward Python command-line interface (<code>main.py</code>), making integration into automated workflows seamless.
-:::
-::: col-span-1
-::: card</p>
-<h3 id="vanilla-semantic-output">🌐 Vanilla &amp; Semantic Output<a class="headerlink" href="#vanilla-semantic-output" title="Permanent link">&para;</a></h3>
-<p>Generates pure HTML5 and CSS3 without heavy frameworks, ensuring fast load times and excellent accessibility.
-:::
-::: grid
-:::</p>
-<h2 id="how-it-works">🛠️ How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
-<p>The process is elegantly simple:</p>
-<ol>
-<li><strong>Define:</strong> Create a JSON file detailing your desired application structure, components, and styles.</li>
-<li><strong>Run:</strong> Execute the tool from your terminal: <code>python main.py --spec your_design.json</code></li>
-<li><strong>Deploy:</strong> Design2Web outputs <code>index.html</code> and <code>style.css</code>, ready to be served instantly.</li>
-</ol>
-<h3 id="core-functions">Core Functions<a class="headerlink" href="#core-functions" title="Permanent link">&para;</a></h3>
-<p>Our tool is built around these core capabilities:</p>
+<p>Design2Web turns a PNG or JPG mockup of a web page into one HTML file with embedded CSS, by checking the image for a header, a sidebar and a footer and copying their colours.</p>
+<p>It is an experimental implementation, run from a source checkout. It uses fixed brightness rules and no trained model. The repository has <code>pytest</code> tests; it records no accuracy measurement and no comparison against real design mockups.</p>
+<p><img alt="One 800 by 600 mockup goes through five stages to one index.html" src="assets/figures/pipeline-light.svg#only-light" />
+<img alt="One 800 by 600 mockup goes through five stages to one index.html" src="assets/figures/pipeline-dark.svg#only-dark" /></p>
+<p><em>One 800 by 600 test mockup (navy header, dark sidebar, light content, grey footer) goes through five stages: load the image, find the bands by brightness, pick a dominant colour per region, and write one <code>index.html</code>.</em></p>
+<h2 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>parse_design_spec(json_file)</code></strong>: Intelligently reads and interprets the structure, components, colors, and typography defined in your JSON input.</li>
-<li><strong><code>generate_html(spec)</code></strong>: Constructs a clean, semantic <code>index.html</code> file, mapping JSON components to appropriate HTML tags.</li>
-<li><strong><code>generate_css(spec)</code></strong>: Generates a comprehensive <code>style.css</code> file, utilizing Flexbox for responsive and predictable styling based on your specifications.</li>
+<li><strong>Input.</strong> One PNG or JPG file, 200 to 2000 pixels on each side.</li>
+<li><strong>Layout detection.</strong> It looks at three fixed bands of the image (the top 15%, the left 25% and the bottom 15%). A band counts as a header, sidebar or footer when its average brightness differs from the whole image's by more than 15% of that average. The rest is the content area.</li>
+<li><strong>Colours.</strong> For each detected region it reads three dominant colours with k-means. The first is the region's background; the text colour is white or black, chosen from the background's luminance.</li>
+<li><strong>Output.</strong> One <code>output/index.html</code> with empty <code>div</code> elements (<code>header</code>, <code>sidebar</code>, <code>content</code>, <code>footer</code>) and Flexbox CSS in a <code>&lt;style&gt;</code> tag.</li>
 </ul>
-<h2 id="quick-start">⚡ Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
-<p>Ready to turn your designs into code?</p>
-<p>First, ensure you have Python installed. Then, clone the repository and install dependencies (if any).</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/yourusername/design2web.git
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>design2web
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-</code></pre></div>
-<h3 id="run-your-first-conversion">Run Your First Conversion<a class="headerlink" href="#run-your-first-conversion" title="Permanent link">&para;</a></h3>
-<p>Create a sample JSON file (e.g., <code>my_app.json</code>) and run:</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>main.py<span class="w"> </span>--spec<span class="w"> </span>my_app.json
-</code></pre></div>
-<p>This will instantly generate <code>index.html</code> and <code>style.css</code> in your directory!</p>
-<h2 id="get-started">➡️ Get Started<a class="headerlink" href="#get-started" title="Permanent link">&para;</a></h2>
-<p>Dive deeper into the documentation to learn the exact JSON schema required for maximum control.</p>
-<p><a href="./api_reference.md">View the Full API Reference and Schema Documentation</a></p>
-<hr />
-<p><em>Design2Web: Specify. Generate. Deploy.</em></p>
+<h2 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h2>
+<p>It does not read text, images, buttons or any element inside a region, and it writes no JavaScript. The band sizes in the output are the fixed fractions, not measured edges. A sidebar whose brightness is close to the image average (light grey on a light page, for example) is not detected.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="getting-started/installation/">Installation</a>: clone and install the three dependencies.</li>
+<li><a href="getting-started/quick-start/">Quick Start</a>: convert a test mockup.</li>
+<li><a href="architecture/">Architecture</a> and <a href="reference/">API Reference</a>.</li>
+<li><a href="research/">Research</a>: background and limits of the approach.</li>
+</ul>
 
 
 

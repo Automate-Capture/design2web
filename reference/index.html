@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Converts JSON design specs into runnable HTML/CSS/JS web apps.">
+        <meta name="description" content="Converts a PNG or JPG mockup into one HTML file with embedded CSS using fixed brightness rules.">
       
       
         <meta name="author" content="Andrew Young">
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#design2web-api-reference" class="md-skip">
+        <a href="#api-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -623,157 +623,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-modules" class="md-nav__link">
+  <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Modules
+        Example
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Core Modules">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#typespy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        types.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#image_loaderpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        image_loader.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#layout_detectorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        layout_detector.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#color_extractorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        color_extractor.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#html_generatorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        html_generator.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#generate_csspy-impliedcombined-with-html_generatorpy-for-simplicity-but-conceptually-separate" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        generate_css.py (Implied/Combined with html_generator.py for simplicity, but conceptually separate)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#output_writerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        output_writer.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mainpy-entry-point" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        main.py (Entry Point)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#testing-infrastructure" class="md-nav__link">
+  <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Testing Infrastructure
+        Errors
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Testing Infrastructure">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tests__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/__init__.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#testsconftestpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/conftest.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#testsfixtures__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/fixtures/__init__.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -866,157 +733,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#core-modules" class="md-nav__link">
+  <a href="#example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core Modules
+        Example
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Core Modules">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#typespy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        types.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#image_loaderpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        image_loader.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#layout_detectorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        layout_detector.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#color_extractorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        color_extractor.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#html_generatorpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        html_generator.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#generate_csspy-impliedcombined-with-html_generatorpy-for-simplicity-but-conceptually-separate" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        generate_css.py (Implied/Combined with html_generator.py for simplicity, but conceptually separate)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#output_writerpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        output_writer.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#mainpy-entry-point" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        main.py (Entry Point)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#testing-infrastructure" class="md-nav__link">
+  <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Testing Infrastructure
+        Errors
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Testing Infrastructure">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tests__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/__init__.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#testsconftestpy" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/conftest.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#testsfixtures__init__py" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        tests/fixtures/__init__.py
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1040,148 +774,94 @@
   
 
 
-<h1 id="design2web-api-reference">Design2Web API Reference<a class="headerlink" href="#design2web-api-reference" title="Permanent link">&para;</a></h1>
-<p>Design2Web is a Python CLI tool designed to transform a structured JSON design specification into a complete, runnable web application (HTML, CSS, and basic JavaScript).</p>
-<hr />
-<h2 id="core-modules">Core Modules<a class="headerlink" href="#core-modules" title="Permanent link">&para;</a></h2>
-<h3 id="typespy"><code>types.py</code><a class="headerlink" href="#typespy" title="Permanent link">&para;</a></h3>
-<p>Defines the core data structures used throughout the application to ensure type safety and consistency when handling design specifications.</p>
-<p><strong>Key Classes/Types:</strong></p>
-<ul>
-<li><strong><code>DesignSpec</code> (TypedDict/Dataclass)</strong><ul>
-<li><strong>Signature:</strong> <code>DesignSpec</code></li>
-<li><strong>Description:</strong> The root structure representing the entire design. It contains metadata, global styles, and a list of components.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">DesignSpec</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">spec_data</span><span class="p">:</span> <span class="n">DesignSpec</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;My Awesome Site&quot;</span><span class="p">},</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="s2">&quot;global_styles&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;primary_color&quot;</span><span class="p">:</span> <span class="s2">&quot;#007bff&quot;</span><span class="p">,</span> <span class="s2">&quot;font_family&quot;</span><span class="p">:</span> <span class="s2">&quot;Arial&quot;</span><span class="p">},</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="s2">&quot;components&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">]</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="image_loaderpy"><code>image_loader.py</code><a class="headerlink" href="#image_loaderpy" title="Permanent link">&para;</a></h3>
-<p>Handles the loading, processing, and path management for assets referenced in the design specification (e.g., background images, icons).</p>
-<p><strong>Key Functions:</strong></p>
-<ul>
-<li><strong><code>load_asset(asset_path: str, target_dir: str) -&gt; str</code></strong><ul>
-<li><strong>Signature:</strong> <code>load_asset(asset_path: str, target_dir: str) -&gt; str</code></li>
-<li><strong>Description:</strong> Copies an external asset file from the source path to the designated output directory and returns the relative path to the copied file.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">image_loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_asset</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Copies &#39;assets/logo.png&#39; into the &#39;static/&#39; folder and returns &#39;static/logo.png&#39;</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">image_path</span> <span class="o">=</span> <span class="n">load_asset</span><span class="p">(</span><span class="s2">&quot;assets/logo.png&quot;</span><span class="p">,</span> <span class="s2">&quot;static/&quot;</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="layout_detectorpy"><code>layout_detector.py</code><a class="headerlink" href="#layout_detectorpy" title="Permanent link">&para;</a></h3>
-<p>Analyzes the component structure within the design specification to infer optimal CSS layout strategies (e.g., determining if a section should use Flexbox or Grid).</p>
-<p><strong>Key Functions:</strong></p>
-<ul>
-<li><strong><code>analyze_component_layout(component: dict) -&gt; dict</code></strong><ul>
-<li><strong>Signature:</strong> <code>analyze_component_layout(component: dict) -&gt; dict</code></li>
-<li><strong>Description:</strong> Takes a single component definition and returns an augmented dictionary containing layout hints (e.g., <code>layout_type: "flex"</code>, <code>direction: "row"</code>).</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">layout_detector</span><span class="w"> </span><span class="kn">import</span> <span class="n">analyze_component_layout</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">component_def</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;navbar&quot;</span><span class="p">,</span> <span class="s2">&quot;children&quot;</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">]}</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">layout_hints</span> <span class="o">=</span> <span class="n">analyze_component_layout</span><span class="p">(</span><span class="n">component_def</span><span class="p">)</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># layout_hints might contain {&quot;layout_type&quot;: &quot;flex&quot;, &quot;justify_content&quot;: &quot;space-between&quot;}</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="color_extractorpy"><code>color_extractor.py</code><a class="headerlink" href="#color_extractorpy" title="Permanent link">&para;</a></h3>
-<p>Parses the color definitions from the design specification and generates a standardized CSS variable map for easy use in the generated stylesheet.</p>
-<p><strong>Key Functions:</strong></p>
-<ul>
-<li><strong><code>extract_color_palette(spec: DesignSpec) -&gt; dict</code></strong><ul>
-<li><strong>Signature:</strong> <code>extract_color_palette(spec: DesignSpec) -&gt; dict</code></li>
-<li><strong>Description:</strong> Scans <code>global_styles</code> and component-specific styles to compile a comprehensive dictionary of CSS variables (e.g., <code>--color-primary: #007bff;</code>).</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">color_extractor</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_color_palette</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">palette</span> <span class="o">=</span> <span class="n">extract_color_palette</span><span class="p">(</span><span class="n">design_spec</span><span class="p">)</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># palette = {&quot;--color-primary&quot;: &quot;#007bff&quot;, &quot;--color-text&quot;: &quot;#333&quot;}</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="html_generatorpy"><code>html_generator.py</code><a class="headerlink" href="#html_generatorpy" title="Permanent link">&para;</a></h3>
-<p>Responsible for constructing the semantic HTML structure (<code>index.html</code>) based on the parsed design specification.</p>
-<p><strong>Key Functions:</strong></p>
-<ul>
-<li><strong><code>generate_html(spec: DesignSpec, static_path: str) -&gt; str</code></strong><ul>
-<li><strong>Signature:</strong> <code>generate_html(spec: DesignSpec, static_path: str) -&gt; str</code></li>
-<li><strong>Description:</strong> Renders the entire design into a complete HTML string, embedding necessary links to CSS and JS, and inserting component markup.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">html_generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_html</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">html_content</span> <span class="o">=</span> <span class="n">generate_html</span><span class="p">(</span><span class="n">design_spec</span><span class="p">,</span> <span class="s2">&quot;static/&quot;</span><span class="p">)</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># html_content is a string containing the full index.html content</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="generate_csspy-impliedcombined-with-html_generatorpy-for-simplicity-but-conceptually-separate"><code>generate_css.py</code> (Implied/Combined with <code>html_generator.py</code> for simplicity, but conceptually separate)<a class="headerlink" href="#generate_csspy-impliedcombined-with-html_generatorpy-for-simplicity-but-conceptually-separate" title="Permanent link">&para;</a></h3>
-<p>Generates the styling rules (<code>style.css</code>) by combining global styles, extracted color variables, and layout rules.</p>
-<p><strong>Key Functions:</strong></p>
-<ul>
-<li><strong><code>generate_css(spec: DesignSpec, color_map: dict) -&gt; str</code></strong><ul>
-<li><strong>Signature:</strong> <code>generate_css(spec: DesignSpec, color_map: dict) -&gt; str</code></li>
-<li><strong>Description:</strong> Creates the CSS content, applying flexbox/grid rules derived from <code>layout_detector</code> and utilizing variables from <code>color_extractor</code>.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">generate_css</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_css</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">css_content</span> <span class="o">=</span> <span class="n">generate_css</span><span class="p">(</span><span class="n">design_spec</span><span class="p">,</span> <span class="n">palette</span><span class="p">)</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># css_content is a string containing the full style.css content</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="output_writerpy"><code>output_writer.py</code><a class="headerlink" href="#output_writerpy" title="Permanent link">&para;</a></h3>
-<p>Manages the final persistence of the generated files (HTML, CSS, JS, assets) into the target output directory.</p>
-<p><strong>Key Functions:</strong></p>
-<ul>
-<li><strong><code>write_file(file_path: str, content: str)</code></strong><ul>
-<li><strong>Signature:</strong> <code>write_file(file_path: str, content: str)</code></li>
-<li><strong>Description:</strong> Writes the provided string content to the specified file path, creating directories if necessary.</li>
-<li><strong>Example Usage:</strong>
-    <div class="language-python highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">output_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_file</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">write_file</span><span class="p">(</span><span class="s2">&quot;dist/index.html&quot;</span><span class="p">,</span> <span class="n">html_content</span><span class="p">)</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">write_file</span><span class="p">(</span><span class="s2">&quot;dist/style.css&quot;</span><span class="p">,</span> <span class="n">css_content</span><span class="p">)</span>
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<h3 id="mainpy-entry-point"><code>main.py</code> (Entry Point)<a class="headerlink" href="#mainpy-entry-point" title="Permanent link">&para;</a></h3>
-<p>The primary executable script that orchestrates the entire conversion pipeline.</p>
-<p><strong>Key Functions:</strong></p>
-<ul>
-<li><strong><code>main(json_path: str, output_dir: str)</code></strong><ul>
-<li><strong>Signature:</strong> <code>main(json_path: str, output_dir: str)</code></li>
-<li><strong>Description:</strong> The main CLI entry point. It reads the spec, runs all processing modules in sequence, and writes the final output.</li>
-<li><strong>Example Usage (CLI):</strong>
-    <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>python<span class="w"> </span>main.py<span class="w"> </span>design_spec.json<span class="w"> </span>./dist
-</code></pre></div></li>
-</ul>
-</li>
-</ul>
-<hr />
-<h2 id="testing-infrastructure">Testing Infrastructure<a class="headerlink" href="#testing-infrastructure" title="Permanent link">&para;</a></h2>
-<h3 id="tests__init__py"><code>tests/__init__.py</code><a class="headerlink" href="#tests__init__py" title="Permanent link">&para;</a></h3>
-<p>(Empty module, used to mark the directory as a Python package.)</p>
-<h3 id="testsconftestpy"><code>tests/conftest.py</code><a class="headerlink" href="#testsconftestpy" title="Permanent link">&para;</a></h3>
-<p>Contains pytest fixtures that are automatically discovered and shared across test modules.</p>
-<p><strong>Key Fixtures:</strong></p>
-<ul>
-<li><strong><code>mock_design_spec</code></strong><ul>
-<li><strong>Description:</strong> A pre-defined, valid <code>DesignSpec</code> object used for testing generation logic without needing external files.</li>
-<li><strong>Example Usage:</strong> Used implicitly by tests.</li>
-</ul>
-</li>
-</ul>
-<h3 id="testsfixtures__init__py"><code>tests/fixtures/__init__.py</code><a class="headerlink" href="#testsfixtures__init__py" title="Permanent link">&para;</a></h3>
-<p>(Empty module, used to mark the directory as a Python package.)</p>
+<h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>All modules sit at the top level of the checkout; see <a href="../getting-started/installation/">Installation</a> for the import path.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.convert_design(image_path)</code></td>
+<td>Absolute path of <code>./output/index.html</code>. Raises <code>FileNotFoundError</code> or <code>ValueError</code> for a bad image, <code>DesignToHTMLError</code> for a later stage</td>
+</tr>
+<tr>
+<td><code>image_loader.load_image(path)</code></td>
+<td>RGB array, shape <code>(H, W, 3)</code>, <code>uint8</code>. PNG or JPG only, 200 to 2000 px on each side</td>
+</tr>
+<tr>
+<td><code>layout_detector.detect_layout_regions(image)</code></td>
+<td><code>{'header', 'sidebar', 'content', 'footer'}</code>, each <code>None</code> or <code>{'x', 'y', 'width', 'height'}</code></td>
+</tr>
+<tr>
+<td><code>color_extractor.extract_colors(image, regions)</code></td>
+<td>Region name to three RGB tuples (k-means, <code>random_state=42</code>), for detected regions only</td>
+</tr>
+<tr>
+<td><code>html_generator.generate_html_structure(regions)</code></td>
+<td>HTML string with empty region <code>div</code>s</td>
+</tr>
+<tr>
+<td><code>html_generator.generate_css(regions, colors, image_width, image_height)</code></td>
+<td>CSS string; the first colour of each region is its background</td>
+</tr>
+<tr>
+<td><code>output_writer.write_output(html_content, output_dir="./output")</code></td>
+<td>Checks the HTML parses, writes <code>index.html</code>, returns its absolute path</td>
+</tr>
+<tr>
+<td><code>types.py</code></td>
+<td><code>DesignToHTMLError</code> and its subclasses, one per stage</td>
+</tr>
+</tbody>
+</table>
+<h2 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h2>
+<div class="language-python highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">image_loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_image</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">layout_detector</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_layout_regions</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">color_extractor</span><span class="w"> </span><span class="kn">import</span> <span class="n">extract_colors</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">image</span> <span class="o">=</span> <span class="n">load_image</span><span class="p">(</span><span class="s2">"mockup.png"</span><span class="p">)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">regions</span> <span class="o">=</span> <span class="n">detect_layout_regions</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">colors</span> <span class="o">=</span> <span class="n">extract_colors</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">regions</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">regions</span><span class="p">[</span><span class="s2">"header"</span><span class="p">])</span>   <span class="c1"># {'height': 90, 'x': 0, 'y': 0, 'width': 800} for the Quick Start image</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">colors</span><span class="p">[</span><span class="s2">"header"</span><span class="p">])</span>    <span class="c1"># [(30, 40, 90), (30, 40, 90), (30, 40, 90)]</span>
+</code></pre></div>
+<p><code>extract_colors</code> takes the whole <code>regions</code> dictionary, not one region. There is no <code>DesignRegion</code> class and no <code>generate_html_and_css</code> function.</p>
+<h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Raised by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ImageLoadError</code></td>
+<td><code>load_image</code> when the file cannot be decoded or has an unexpected shape</td>
+</tr>
+<tr>
+<td><code>LayoutDetectionError</code></td>
+<td><code>detect_layout_regions</code></td>
+</tr>
+<tr>
+<td><code>ColorExtractionError</code></td>
+<td><code>extract_colors</code></td>
+</tr>
+<tr>
+<td><code>HTMLGenerationError</code></td>
+<td><code>generate_html_structure</code>, <code>generate_css</code></td>
+</tr>
+<tr>
+<td><code>OutputWriteError</code></td>
+<td><code>write_output</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>DesignToHTMLError</code> is the base class of all five. <code>convert_design</code> lets <code>FileNotFoundError</code> and <code>ValueError</code> from the loader through unchanged.</p>
 
 
 
